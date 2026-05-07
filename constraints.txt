@@ -1,0 +1,22 @@
+                        Assignment
+Module:Sql
+Date:04-05-2026
+Topic:Constrains
+Task:
+create a user table user more than 6 col and apply constrain to each col add 10 diff values and observe error
+create table Marks(s_no int primary key  ,Name varchar(50) not null, email varchar(70) unique, mark int check (mark >= 70),scholl varchar(50) default "HMHs");
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| s_no   | int         | NO   | PRI | NULL    |       |
+| Name   | varchar(50) | NO   |     | NULL    |       |
+| email  | varchar(70) | YES  | UNI | NULL    |       |
+| mark   | int         | YES  |     | NULL    |       |
+| scholl | varchar(50) | YES  |     | HMHs    |       |
++--------+-------------+------+-----+---------+-------+
+
+alter table Marks add s_no int auto_increment;
+ERROR: 1060: Duplicate column name 's_no'
+alter table Marks modify name varchar(50) primary key;
+ERROR: 1068: Multiple primary key defined
+ alter table Marks add s_no int  primary key auto_increment first;
+ERROR: 1060: Duplicate column name 's_no'
